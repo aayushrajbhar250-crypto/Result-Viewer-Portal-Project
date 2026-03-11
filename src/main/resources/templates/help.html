@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4">
+
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-blue-600">
+                Result Viewer
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a th:href="@{'/'}"  class="text-gray-700 hover:text-blue-600">Home</a>
+                <a th:href="@{'/view-result'}" class="text-gray-700 hover:text-blue-600">View Result</a>
+                <a th:href="@{'/admin/add-result'}" class="text-gray-700 hover:text-blue-600">Add Result</a>
+                <a th:href="@{'/help'}" class="text-gray-700 hover:text-blue-600">Help</a>
+            </div>
+
+            <!-- Mobile Button -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 focus:outline-none">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+
+                    </svg>
+
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Mobile Menu -->
+
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3">
+        <a th:href="@{'/'}"href="#" class="block text-gray-700 hover:text-blue-600">Home</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600">View Result</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600">Add Result</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600">Help</a>
+    </div>
+
+</nav>
+
+</body>
+</html>

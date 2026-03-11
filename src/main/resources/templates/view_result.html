@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Marksheet</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100 py-10">
+
+<div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl p-8">
+
+    <!-- Print Button -->
+    <div class="flex justify-end mb-4 print:hidden">
+        <button onclick="window.print()"
+                class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Print Marksheet
+        </button>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center border-b pb-6">
+        <h1 class="text-3xl font-bold text-blue-600">
+            Academic Result
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Academic Year 2024 - 2025
+        </p>
+    </div>
+
+    <!-- Student Info -->
+    <div class="grid grid-cols-2 gap-6 mt-6 text-gray-700">
+
+        <p>
+            <span class="font-semibold">Student Name:</span>
+            <span th:text="${student.name}"></span>
+        </p>
+
+        <p>
+            <span class="font-semibold">Roll Number:</span>
+            <span th:text="${student.rollNumber}"></span>
+        </p>
+
+        <p>
+            <span class="font-semibold">Father Name:</span>
+            <span th:text="${student.fatherName}"></span>
+        </p>
+
+        <p>
+            <span class="font-semibold">Class:</span>
+            <span th:text="${student.standard}"></span>
+        </p>
+
+        <p>
+            <span class="font-semibold">School:</span>
+            <span th:text="${student.schoolName}"></span>
+        </p>
+
+        <p>
+            <span class="font-semibold">Date of Birth:</span>
+            <span th:text="${student.dateOfBirth}"></span>
+        </p>
+
+    </div>
+
+    <!-- Marks Table -->
+    <div class="mt-8">
+
+        <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+
+            <thead class="bg-blue-600 text-white">
+
+            <tr>
+                <th class="py-3 px-4 text-left">Subject</th>
+                <th class="py-3 px-4 text-left">Marks</th>
+                <th class="py-3 px-4 text-left">Grade</th>
+                <th class="py-3 px-4 text-left">Remarks</th>
+            </tr>
+
+            </thead>
+
+            <tbody class="divide-y">
+
+            <tr th:each="mark : ${student.marks}" class="hover:bg-gray-50">
+
+                <td class="py-3 px-4"
+                    th:text="${mark.subjectName}">
+                </td>
+
+                <td class="py-3 px-4">
+                    <span th:text="${mark.marks}"></span>
+                    /
+                    <span th:text="${mark.maxMarks}"></span>
+                </td>
+
+                <td class="py-3 px-4"
+                    th:text="${mark.grade}">
+                </td>
+
+                <td class="py-3 px-4"
+                    th:text="${mark.feedback}">
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Result Summary -->
+    <div class="grid grid-cols-3 gap-6 mt-8 text-center">
+
+        <!-- Total -->
+        <div class="bg-gray-100 p-4 rounded-lg">
+
+            <p class="text-gray-500">Total Marks</p>
+
+            <h2 class="text-xl font-bold"
+                th:text="${totalMarks} + ' / ' + ${totalMaxMarks}">
+            </h2>
+
+        </div>
+
+        <!-- Percentage -->
+        <div class="bg-gray-100 p-4 rounded-lg">
+
+            <p class="text-gray-500">Percentage</p>
+
+            <h2 class="text-xl font-bold text-green-600"
+                th:text="${percentage} + '%'">
+            </h2>
+
+        </div>
+
+        <!-- Result -->
+        <div class="bg-gray-100 p-4 rounded-lg">
+
+            <p class="text-gray-500">Result</p>
+
+            <h2 class="text-xl font-bold text-blue-600"
+                th:text="${result}">
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Result</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+
+<nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4">
+
+        <div class="flex justify-between items-center h-16">
+
+            <div class="text-2xl font-bold text-blue-600">
+                Result Viewer
+            </div>
+
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a th:href="@{/}" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a th:href="@{/view-result}" class="text-gray-700 hover:text-blue-600">View Result</a>
+                <a th:href="@{/admin/add-result}" class="text-gray-700 hover:text-blue-600">Add Result</a>
+                <a th:href="@{/help}" class="text-gray-700 hover:text-blue-600">Help</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- FORM -->
+
+<div class="w-2/3 py-10 border shadow px-5 mt-5 rounded mx-auto">
+
+    <h1 class="text-2xl text-center font-bold text-gray-700 mb-2">Add Result</h1>
+    <p class="mt-2 text-gray-500 text-center">Add student result to the DataBase...</p>
+
+    <form th:action="@{/admin/add-result-action}"
+          th:object="${studentForm}"
+          method="post">
+
+        <!-- Student Name -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Student Name
+            </label>
+
+            <input th:field="*{name}"
+                   type="text"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   placeholder="Enter Student Name"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('name')}"
+                  th:errors="*{name}"></span>
+
+        </div>
+
+
+        <!-- Roll Number -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Roll Number
+            </label>
+
+            <input th:field="*{rollNumber}"
+                   type="text"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   placeholder="Enter Roll Number"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('rollNumber')}"
+                  th:errors="*{rollNumber}"></span>
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Email
+            </label>
+
+            <input th:field="*{email}"
+                   type="email"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   placeholder="Enter Email"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}"></span>
+
+        </div>
+
+
+        <!-- Address -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Address
+            </label>
+
+            <textarea th:field="*{address}"
+                      class="block w-full px-4 py-3 h-40 border rounded-lg"
+                      placeholder="Enter Address"
+                      required></textarea>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('address')}"
+                  th:errors="*{address}"></span>
+
+        </div>
+
+
+        <!-- School Name -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                School Name
+            </label>
+
+            <input th:field="*{schoolName}"
+                   type="text"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   placeholder="Enter School Name"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('schoolName')}"
+                  th:errors="*{schoolName}"></span>
+
+        </div>
+
+
+        <!-- DOB -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Date Of Birth
+            </label>
+
+            <input th:field="*{dateOfBirth}"
+                   type="date"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('dateOfBirth')}"
+                  th:errors="*{dateOfBirth}"></span>
+
+        </div>
+
+
+        <!-- Standard -->
+
+        <div class="mt-5">
+
+            <label class="block mb-2 text-lg font-semibold">
+                Standard
+            </label>
+
+            <select th:field="*{standard}"
+                    class="block w-full px-4 py-3 border rounded-lg">
+
+                <option th:each="s : ${standardOptions}"
+                        th:value="${s}"
+                        th:text="${s}"></option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Father Name -->
+
+        <div class="mt-5">
+            <label class="block mb-2 text-lg font-semibold">
+                Father Name
+            </label>
+
+            <input th:field="*{fatherName}"
+                   type="text"
+                   class="block w-full px-4 py-3 border rounded-lg"
+                   placeholder="Enter Father Name"
+                   required>
+
+            <span class="text-red-700"
+                  th:if="${#fields.hasErrors('fatherName')}"
+                  th:errors="*{fatherName}"></span>
+
+        </div>
+
+
+        <!-- Gender -->
+
+        <div class="mt-5">
+
+            <label class="block mb-2 text-lg font-semibold">
+                Gender
+            </label>
+
+            <label class="mr-4">
+                <input type="radio"
+                       th:field="*{gender}"
+                       value="Male"> Male
+            </label>
+
+            <label>
+                <input type="radio"
+                       th:field="*{gender}"
+                       value="Female"> Female
+            </label>
+
+        </div>
+
+
+        <!-- MARKS SECTION -->
+
+        <div class="mt-6">
+
+            <div id="marks_container"></div>
+
+            <div class="flex justify-center mt-4">
+
+                <button type="button"
+                        onclick="addMarksRow()"
+                        class="bg-yellow-500 text-white px-4 py-2 rounded">
+
+                    Add Subject Marks
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="mt-6 flex justify-center gap-4">
+
+            <button type="reset"
+                    class="px-5 py-2 bg-gray-500 text-white rounded">
+
+                Clear
+
+            </button>
+
+            <button type="submit"
+                    class="px-5 py-2 bg-blue-600 text-white rounded">
+
+                Submit Result
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    let index = 0;
+
+    function addMarksRow() {
+
+    const container = document.getElementById("marks_container");
+
+    const row = document.createElement("div");
+
+    row.className = "flex gap-4 border p-3 mt-3";
+
+    row.innerHTML = `
+    <div>
+    <label>Subject</label>
+    <input name="marks[${index}].subjectName" class="border px-2 py-1">
+    </div>
+
+    <div>
+    <label>Marks</label>
+    <input name="marks[${index}].marks" class="border px-2 py-1">
+    </div>
+
+    <div>
+    <label>Max Marks</label>
+    <input name="marks[${index}].maxMarks" class="border px-2 py-1">
+    </div>
+
+    <div>
+    <label>Grade</label>
+    <input name="marks[${index}].grade" class="border px-2 py-1">
+    </div>
+
+    <div>
+    <label>Feedback</label>
+    <input name="marks[${index}].feedback" class="border px-2 py-1">
+    </div>
+    `;
+
+    container.appendChild(row);
+
+    index++;
+
+    }
+
+</script>
+
+</body>
+</html>
